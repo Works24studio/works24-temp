@@ -1,26 +1,117 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand-navy: #062463;
+  --color-brand-navy-dark: #031233;
+  --color-brand-navy-light: #0F3D91;
+  --color-brand-navy-soft: #EEF3FB;
+
+  /* True Metallic Gold Palette (No Muddy Brown) */
+  --color-brand-gold: #D99B26;
+  --color-brand-gold-light: #F4C95D;
+  --color-brand-gold-bright: #E5A93B;
+  --color-brand-gold-soft: #FEF9EC;
+
+  /* Pure Off-White Surfaces & Crisp Ink */
+  --color-surface-offwhite: #FAF9F6;
+  --color-surface-elevated: #FFFFFF;
+  --color-border-subtle: #E7E4DC;
+  --color-ink-primary: #0B192C;
+  --color-ink-secondary: #526071;
+
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    scroll-behavior: smooth;
+    background-color: #FAF9F6;
+    color: #0B192C;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  ::selection {
+    background-color: rgba(217, 155, 38, 0.24);
+    color: #031233;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Pure Off-White Search Engine Canvas (Banner Image Removed) */
+.bg-works24-offwhite {
+  background-color: #FAF9F6;
+  background-image: radial-gradient(
+    ellipse 70% 42% at 50% 0%,
+    rgba(217, 155, 38, 0.06) 0%,
+    transparent 70%
+  );
+}
+
+/* Brushed Metallic Gold Text ("THAT FITS") */
+.text-w24-gold {
+  background: linear-gradient(135deg, #EAB338 0%, #D99B26 55%, #C48418 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Google-Style Search Pill Elevation */
+.w24-search-pill {
+  background-color: #FFFFFF;
+  border: 1px solid #E2DFD7;
+  box-shadow:
+    0 10px 30px -10px rgba(6, 36, 99, 0.08),
+    0 2px 8px -2px rgba(6, 36, 99, 0.04);
+  transition:
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.w24-search-pill:hover,
+.w24-search-pill:focus-within {
+  border-color: #D99B26;
+  box-shadow:
+    0 18px 42px -12px rgba(6, 36, 99, 0.13),
+    0 0 0 3px rgba(217, 155, 38, 0.14);
+}
+
+.tabular-figures {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth GPU Expand for Inline Google-Style Results */
+.inline-serp-reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inline-serp-reveal[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.inline-serp-inner {
+  overflow: hidden;
+}
+
+@keyframes w24-scanline {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(30%); }
+  100% { transform: translateX(220%); }
+}
+
+.animate-w24-scanline {
+  animation: w24-scanline 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
